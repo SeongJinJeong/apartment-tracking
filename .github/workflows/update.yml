@@ -26,16 +26,25 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       - name: Collect
+        id: collect
+        # 수집이 실패해도 저장소에 있는 기존 데이터로 사이트는 배포한다
+        continue-on-error: true
         env:
           MOLIT_API_KEY: ${{ secrets.MOLIT_API_KEY }}
-        run: python collector/collect.py
+        run: |
+          if [ -z "$MOLIT_API_KEY" ]; then
+            echo "::error::Secret MOLIT_API_KEY가 없습니다. Settings > Secrets and variables > Actions 에서 등록하세요."
+            exit 1
+          fi
+          python collector/collect.py
       - name: Commit data
+        if: steps.collect.outcome == 'success'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -48,7 +57,7 @@ jobs:
             git push
           fi
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: site
 
