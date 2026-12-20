@@ -6,7 +6,7 @@ apartments:
     name: 분당 롯데선경
     lawd_cd: "41135"
     match:
-      apt_name: 롯데선경
-      # dong: 수내동      # 같은 이름의 단지가 여러 개면 법정동/지번으로 좁히세요
-      # jibun: "35"
+      apt_name: 대우롯데선경   # API 단지명: 까치마을(1단지)(대우롯데선경)
+      dong: 구미동
+      jibun: "77"
     # default_area: 84    # 기본 평형(전용㎡). 생략하면 30평대 중 거래가 가장 많은 평형

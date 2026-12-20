@@ -81,8 +81,8 @@ th:first-child, td:first-child { text-align: left; }
 @media (max-width: 820px) { .grid2 { grid-template-columns: 1fr; } main { padding: 16px; } }
 
 /* 서울 25개 구 순위 막대 */
-.rank { display: grid; grid-template-columns: 92px 1fr 84px; gap: 2px 10px; align-items: center; font-size: 13.5px; }
-.rank .name { color: var(--text-secondary); text-align: right; }
+.rank { display: grid; grid-template-columns: 120px 1fr 84px; gap: 2px 10px; align-items: center; font-size: 13.5px; }
+.rank .name { color: var(--text-secondary); text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .rank .bar { height: 14px; background: var(--bar); border-radius: 0 4px 4px 0; }
 .rank .val { text-align: right; font-variant-numeric: tabular-nums; color: var(--text-secondary); }
 .rank .row:hover .bar { filter: brightness(0.9); }

@@ -353,6 +353,8 @@ function drawPriceChart(m) {
     },
   };
   opts.interaction = { mode: "nearest", intersect: true };
+  const xs = [...m.trades, ...m.jeonse].map((r) => ts(r.date));
+  if (xs.length) { opts.scales.x.min = Math.min(...xs); opts.scales.x.max = Math.max(...xs); }
   charts.push(new Chart(document.getElementById("c-price"), {
     type: "scatter",
     data: {
@@ -377,6 +379,7 @@ function drawRatioChart(m) {
       label: (it) => `전세가율 ${pct(it.raw.y)}`,
     },
   };
+  if (m.ratio.length) { opts.scales.x.min = ts(m.ratio[0].m); opts.scales.x.max = ts(m.ratio[m.ratio.length - 1].m); }
   opts.scales.y.suggestedMin = 0.3;
   opts.scales.y.suggestedMax = 0.8;
   charts.push(new Chart(document.getElementById("c-ratio"), {

@@ -10,6 +10,13 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 
+try:  # OS 인증서 저장소 사용 (python.org 설치본의 인증서 누락 문제 회피)
+    import truststore
+
+    truststore.inject_into_ssl()
+except ImportError:
+    pass
+
 BASE = "https://apis.data.go.kr/1613000"
 ENDPOINTS = {
     "trade": f"{BASE}/RTMSDataSvcAptTradeDev/getRTMSDataSvcAptTradeDev",
@@ -105,11 +112,26 @@ def parse_items(xml_text: str, kind: str) -> tuple[list[dict], int, int]:
     return rows, total, len(items)
 
 
+def _key_from_dotenv() -> str | None:
+    """로컬 실행용: 프로젝트 루트 .env 의 MOLIT_API_KEY=... 를 읽는다 (.env는 .gitignore 대상)."""
+    env = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".env")
+    if not os.path.exists(env):
+        return None
+    with open(env, encoding="utf-8") as f:
+        for line in f:
+            k, sep, v = line.strip().partition("=")
+            if sep and k.strip() in ("MOLIT_API_KEY", "KEY"):
+                return v.strip().strip('"').strip("'")
+    return None
+
+
 class Client:
     def __init__(self, key: str | None = None, pause: float = 0.15, retries: int = 3):
-        self.key = key or os.environ.get("MOLIT_API_KEY")
-        if not self.key:
-            raise SystemExit("MOLIT_API_KEY 환경변수가 필요합니다 (공공데이터포털 Decoding 인증키).")
+        key = key or os.environ.get("MOLIT_API_KEY") or _key_from_dotenv()
+        if not key:
+            raise SystemExit("MOLIT_API_KEY가 필요합니다: 환경변수 또는 프로젝트 루트의 .env 파일에 넣으세요.")
+        # Encoding 키(%2B 등 포함)를 넣어도 동작하도록 한 번 디코딩한다. Decoding 키는 '%'가 없어 그대로다.
+        self.key = urllib.parse.unquote(key.strip())
         self.pause = pause
         self.retries = retries
         self.calls = 0
