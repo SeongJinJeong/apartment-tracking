@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<response><header><resultCode>000</resultCode><resultMsg>OK</resultMsg></header>
+<body><items>
+<item><aptNm>롯데선경</aptNm><aptSeq>41135-100</aptSeq><buildYear>1995</buildYear><cdealType> </cdealType><dealAmount>145,000</dealAmount><dealDay>3</dealDay><dealMonth>11</dealMonth><dealYear>2026</dealYear><dealingGbn>중개거래</dealingGbn><excluUseAr>84.97</excluUseAr><floor>7</floor><jibun>35</jibun><umdNm>수내동</umdNm></item>
+<item><aptNm>롯데선경</aptNm><aptSeq>41135-100</aptSeq><buildYear>1995</buildYear><cdealType>O</cdealType><dealAmount>150,000</dealAmount><dealDay>9</dealDay><dealMonth>11</dealMonth><dealYear>2026</dealYear><dealingGbn>중개거래</dealingGbn><excluUseAr>84.97</excluUseAr><floor>3</floor><jibun>35</jibun><umdNm>수내동</umdNm></item>
+<item><aptNm>롯데선경</aptNm><buildYear>1995</buildYear><dealAmount>90,000</dealAmount><dealDay>12</dealDay><dealMonth>11</dealMonth><dealYear>2026</dealYear><dealingGbn>직거래</dealingGbn><excluUseAr>84.97</excluUseAr><floor>2</floor><jibun>35</jibun><umdNm>수내동</umdNm></item>
+<item><aptNm>다른단지</aptNm><buildYear>2000</buildYear><dealAmount>100,000</dealAmount><dealDay>1</dealDay><dealMonth>11</dealMonth><dealYear>2026</dealYear><excluUseAr>59.9</excluUseAr><floor>5</floor><jibun>1</jibun><umdNm>정자동</umdNm></item>
+</items><numOfRows>1000</numOfRows><pageNo>1</pageNo><totalCount>4</totalCount></body></response>

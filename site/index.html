@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>아파트 매수 후보 트래커</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<header class="top">
+  <a href="#/" class="brand">아파트 매수 후보 트래커</a>
+  <nav id="nav"></nav>
+</header>
+<main id="app"><p class="muted">불러오는 중…</p></main>
+<footer class="foot">
+  출처: 국토교통부 실거래가 공개시스템(공공데이터포털 API). 해제 거래 제외. 평당가는 <b>전용면적 3.3㎡ 기준</b>(공급면적 기준보다 약 1.3배 높게 보임). 최근 1개월은 신고 지연으로 불완전할 수 있음.
+  <span id="updated"></span>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
